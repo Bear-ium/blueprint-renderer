@@ -1,3 +1,4 @@
 numpy
-cairocffi
 opencv-python-headless
+pycairo; sys_platform == "win32"
+cairocffi; sys_platform != "win32"

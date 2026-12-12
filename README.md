@@ -39,6 +39,8 @@ pip install -r requirements.txt
 
 Python 3.10+ is required.
 
+Cairo is the drawing backend. On Windows, `pycairo` ships with Cairo bundled, so the command above is all you need. On Linux and macOS, `cairocffi` needs the system Cairo library (`sudo apt install libcairo2` or `brew install cairo`). If `pycairo` is installed it is used in preference to `cairocffi`.
+
 ## Use with Claude Code
 
 Copy or symlink this folder into your skills directory:

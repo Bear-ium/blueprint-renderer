@@ -1,8 +1,12 @@
 import math
 
-import cairocffi as cairo
 import cv2
 import numpy as np
+
+try:
+    import cairo
+except ImportError:
+    import cairocffi as cairo
 
 BG_EDGE = np.array([5, 34, 100]) / 255.0
 BG_CENTRE = np.array([18, 76, 172]) / 255.0
@@ -76,7 +80,10 @@ def ArrayToSurface(arr):
     h, w = arr.shape[:2]
     data = bytearray(np.ascontiguousarray(arr, dtype=np.uint8).tobytes())
     surf = cairo.ImageSurface.create_for_data(data, cairo.FORMAT_ARGB32, w, h, w * 4)
-    surf._keepalive = data
+    try:
+        surf._keepalive = data
+    except AttributeError:
+        pass
     return surf
 
 
